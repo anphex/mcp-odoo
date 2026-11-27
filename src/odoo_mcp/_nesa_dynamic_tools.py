@@ -205,9 +205,15 @@ def is_dynamic_tool(name: str, reserved: set) -> bool:
 
 
 def _result(text: str, meta: Dict[str, Any], is_error: bool) -> CallToolResult:
+    # Clients such as Claude Code hand the model only the structured half when
+    # one is present, so the tool text must travel in it too; otherwise the
+    # agent sees session ids but never the catalog, context or error message.
+    structured = dict(meta)
+    if text and "error" not in structured:
+        structured["content"] = text
     return CallToolResult(
         content=[TextContent(type="text", text=text)],
-        structuredContent={"result": meta},
+        structuredContent={"result": structured},
         isError=is_error,
     )
 

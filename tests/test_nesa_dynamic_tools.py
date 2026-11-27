@@ -159,6 +159,8 @@ def test_call_forwards_to_gateway_with_fresh_call_id(clients, as_user, monkeypat
     assert result.content[0].text == "Positionen: 3"
     meta = result.structuredContent["result"]
     assert meta["success"] is True and meta["run_id"] == 11
+    # Clients that read only structuredContent must still get the tool text.
+    assert meta["content"] == "Positionen: 3"
     assert clients["call"].timeout == 420
     model, method, args, kwargs = clients["call"].calls[0]
     assert (model, method, args) == (GATEWAY, "mcp_call_tool", ())
@@ -193,6 +195,7 @@ def test_tool_error_is_not_counted_as_success(clients, as_user):
     assert result.content[0].text == "Artikel nicht gefunden."
     meta = result.structuredContent["result"]
     assert meta["success"] is False and meta["is_error"] is True
+    assert meta["content"] == "Artikel nicht gefunden."
     success, _count, _size = server._result_summary(result)
     assert success is False
 
