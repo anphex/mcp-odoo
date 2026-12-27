@@ -30,7 +30,8 @@ All notable changes to this project will be documented in this file.
   points text searches on `ir.attachment` to the new tool.
 - The bank reconciliation procedure in the `execute_method` description now
   covers partial payments: `allow_partial` for one invoice with one open item,
-  `remaining_amount` in the preview, and one call per bank line. It needs
+  `remaining_amount` in the preview, and several bank lines for one invoice
+  previewed and booked one after the other. It needs
   `nesa_auto_reconcile` 18.0.4.17.0 or newer on the Odoo side, so deploy the
   Odoo module first.
 

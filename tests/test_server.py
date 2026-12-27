@@ -214,10 +214,11 @@ def test_server_instructions_name_the_public_bank_reconciliation_command():
         "open at -100 paid with -95 also needs +5",
         "never from a guess",
         "exactly one invoice that has one open item",
-        "add \"allow_partial\": true to kwargs",
+        "same sign as the open item but a smaller absolute value",
+        "add \"allow_partial\": true to kwargs in the preview and in the booking",
         "check remaining_amount in the preview",
-        "one call per bank line, oldest first",
-        "leave allow_partial out for the last one",
+        "preview and book them one after the other, oldest first",
+        "leave allow_partial out once a bank line covers the remaining amount",
         "Foreign currency and taxed rest lines stay in the reconciliation screen",
     ):
         assert marker in guide

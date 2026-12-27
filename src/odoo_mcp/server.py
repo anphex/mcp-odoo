@@ -246,13 +246,15 @@ BANK_RECONCILIATION_GUIDE = (
     "a customer invoice open at +100 paid with +105 needs +5, a supplier invoice "
     "open at -100 paid with -95 also needs +5. Rest lines carry no tax, and "
     "their account_id comes only from the user's explicit instruction, never "
-    "from a guess. Partial payment: with exactly one invoice that has one open "
-    "item, no rest lines and a bank amount smaller than the open amount, add "
-    "\"allow_partial\": true to kwargs and check remaining_amount in the preview. "
-    "If several bank lines pay one invoice, make one call per bank line, oldest "
-    "first, and leave allow_partial out for the last one. Foreign currency and "
-    "taxed rest lines stay in the reconciliation screen: say so instead of "
-    "working around it."
+    "from a guess. The only exception to the sum is a partial payment: with "
+    "exactly one invoice that has one open item, no rest lines and a bank amount "
+    "with the same sign as the open item but a smaller absolute value, add "
+    "\"allow_partial\": true to kwargs in the preview and in the booking, and "
+    "check remaining_amount in the preview. If several bank lines pay one "
+    "invoice, preview and book them one after the other, oldest first, and "
+    "leave allow_partial out once a bank line covers the remaining amount to "
+    "the cent. Foreign currency and taxed rest lines stay in the reconciliation "
+    "screen: say so instead of working around it."
 )
 
 # Create MCP server
