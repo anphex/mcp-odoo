@@ -28,6 +28,11 @@ All notable changes to this project will be documented in this file.
   for broad results and per-keyword counts after an empty result.
   `search_records` now explains that `ilike` matches one literal substring and
   points text searches on `ir.attachment` to the new tool.
+- The bank reconciliation procedure in the `execute_method` description now
+  covers partial payments: `allow_partial` for one invoice with one open item,
+  `remaining_amount` in the preview, and one call per bank line. It needs
+  `nesa_auto_reconcile` 18.0.4.17.0 or newer on the Odoo side, so deploy the
+  Odoo module first.
 
 ### Fixed
 - Server instructions fit the client's 4,096 character limit again (they had

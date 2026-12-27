@@ -213,9 +213,16 @@ def test_server_instructions_name_the_public_bank_reconciliation_command():
         "bank amount minus the signed amount_residual",
         "open at -100 paid with -95 also needs +5",
         "never from a guess",
-        "Partial payments, foreign currency and taxed rest lines",
+        "exactly one invoice that has one open item",
+        "add \"allow_partial\": true to kwargs",
+        "check remaining_amount in the preview",
+        "one call per bank line, oldest first",
+        "leave allow_partial out for the last one",
+        "Foreign currency and taxed rest lines stay in the reconciliation screen",
     ):
         assert marker in guide
+    # Partial payments are bookable since nesa_auto_reconcile 18.0.4.17.0.
+    assert "Partial payments, foreign currency" not in guide
     # The command takes a flat id list; a nested one is rejected.
     assert "[invoice_ids]" not in guide
 
